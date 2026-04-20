@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RobotExpressive — Interactive 3D Scene</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+
+  <!-- ── LOADING SCREEN ── -->
+  <div id="loader">
+    <div class="loader-card">
+      <div class="loader-title">Scene Loading</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="loader-pct"><b id="progress-pct">0</b>% Loaded</div>
+      <div class="loader-file">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 16 12 12 8 16"/>
+          <line x1="12" y1="12" x2="12" y2="21"/>
+          <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+        </svg>
+        <span id="loader-filename">Initialising…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CANVAS MOUNT ── -->
+  <div id="canvas-container"></div>
+
+  <!-- ── HUD ── -->
+  <div id="night-toggle" role="button" aria-pressed="false" tabindex="0" aria-label="Toggle Night Mode">
+    <span class="toggle-label">Night Mode</span>
+    <div class="toggle-pill"></div>
+    <svg class="moon-icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </div>
+
+  <svg id="compass" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M12 2L13.6 10.4L22 12L13.6 13.6L12 22L10.4 13.6L2 12L10.4 10.4Z"/>
+  </svg>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
